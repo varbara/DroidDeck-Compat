@@ -1,1 +1,16 @@
-{"version":1,"games":{}}
+{
+  "version": 1,
+  "games": {
+    "606370": [
+      {
+        "file": "Adreno_619_issue7.json",
+        "path": "configs/606370/Adreno_619_issue7.json",
+        "gameName": "Romancing SaGa 2™",
+        "device": "22111317PG",
+        "gpu": "Adreno 619",
+        "driver": "DD-Turnip v1.2.0 DD-Turnip-v1.2.0",
+        "exportedAt": 1796477477831
+      }
+    ]
+  }
+}

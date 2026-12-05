@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "gameName": "Romancing SaGa 2™",
+  "scope": "606370",
+  "exportedAt": 1796477477831,
+  "hardware": {
+    "device": "22111317PG",
+    "manufacturer": "Xiaomi",
+    "android": "13",
+    "gpu": "Adreno 619",
+    "soc": "Snapdragon 695 (SM6375)",
+    "driver": "DD-Turnip v1.2.0 DD-Turnip-v1.2.0"
+  },
+  "env": {
+    "DROIDDECK_NO_STEAM": "0",
+    "DROIDDECK_GAME_RESOLUTION": "/1.5"
+  },
+  "winComponents": [
+    "vcredist2015_dll",
+    "d3dx9"
+  ]
+}
