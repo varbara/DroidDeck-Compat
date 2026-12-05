@@ -1,15 +1,30 @@
 name: Accept Community Config
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened, edited, labeled]
 
 permissions:
   contents: write
   issues: write
 
 jobs:
+  auto-label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apply label from title
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          if [[ "$ISSUE_TITLE" == "[Config]"* ]]; then
+            gh issue edit "$ISSUE_NUM" --repo "${{ github.repository }}" --add-label "config-submission" || true
+          elif [[ "$ISSUE_TITLE" == "[Log]"* ]]; then
+            gh issue edit "$ISSUE_NUM" --repo "${{ github.repository }}" --add-label "bug-log" || true
+          fi
+
   save-config:
-    if: contains(github.event.issue.labels.*.name, 'config-submission')
+    if: contains(github.event.issue.labels.*.name, 'config-submission') || startsWith(github.event.issue.title, '[Config]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
