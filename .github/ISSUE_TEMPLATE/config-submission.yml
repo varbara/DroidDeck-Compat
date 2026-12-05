@@ -1,0 +1,22 @@
+name: Config Submission
+description: Share a working DroidDeck per-game config JSON
+title: "[Config] <Game Name> (<AppID>)"
+labels: ["config-submission"]
+body:
+  - type: input
+    id: appid
+    attributes:
+      label: Steam AppID / Scope
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device & GPU
+  - type: textarea
+    id: config_json
+    attributes:
+      label: Config JSON
+      render: json
+    validations:
+      required: true

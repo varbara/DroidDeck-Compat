@@ -1,0 +1,75 @@
+name: Accept Community Config
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  save-config:
+    if: contains(github.event.issue.labels.*.name, 'config-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and save config JSON
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+
+          body = os.environ.get("ISSUE_BODY", "")
+          m = re.search(r"```json\s*(\{.*?\})\s*```", body, re.S)
+          if not m:
+              m = re.search(r"(\{\s*\"version\".*\})", body, re.S)
+          if not m:
+              raise SystemExit("No JSON block found in issue body")
+          data = json.loads(m.group(1))
+          scope = str(data.get("scope") or "").strip()
+          if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", scope):
+              raise SystemExit(f"Invalid scope: {scope!r}")
+          hw = data.get("hardware") or {}
+          gpu = re.sub(r"[^A-Za-z0-9._-]+", "_", str(hw.get("gpu") or hw.get("device") or "generic")).strip("_")[:48] or "generic"
+          out_dir = Path("configs") / scope
+          out_dir.mkdir(parents=True, exist_ok=True)
+          out_file = out_dir / f"{gpu}_issue{os.environ['ISSUE_NUM']}.json"
+          out_file.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+          index_path = Path("configs/index.json")
+          index = {"version": 1, "games": {}}
+          for folder in sorted(Path("configs").iterdir()):
+              if not folder.is_dir():
+                  continue
+              items = []
+              for f in sorted(folder.glob("*.json")):
+                  try:
+                      d = json.loads(f.read_text(encoding="utf-8"))
+                      h = d.get("hardware") or {}
+                      items.append({
+                          "file": f.name,
+                          "path": f"configs/{folder.name}/{f.name}",
+                          "gameName": d.get("gameName", ""),
+                          "device": h.get("device", ""),
+                          "gpu": h.get("gpu", ""),
+                          "driver": h.get("driver", ""),
+                          "exportedAt": d.get("exportedAt", 0),
+                      })
+                  except Exception:
+                      pass
+              if items:
+                  index["games"][folder.name] = items
+          index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+      - name: Commit config
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add configs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: add community config from issue #${{ github.event.issue.number }}"
+            git push
+          fi

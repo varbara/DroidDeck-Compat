@@ -1,0 +1,11 @@
+name: Bug / Log Report
+description: Report a game launch issue with DroidDeck diagnostic logs
+title: "[Log] <Game Name> (<AppID>)"
+labels: ["bug-log"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Device, Game & Diagnostic Log
+    validations:
+      required: true
