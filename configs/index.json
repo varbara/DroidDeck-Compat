@@ -1,6 +1,17 @@
 {
   "version": 1,
   "games": {
+    "4285271188": [
+      {
+        "file": "Adreno_619_issue21.json",
+        "path": "configs/4285271188/Adreno_619_issue21.json",
+        "gameName": "RollerCoaster Tycoon® 3: Complete Edition",
+        "device": "22111317PG",
+        "gpu": "Adreno 619",
+        "driver": "DD-Turnip v1.4.0 DD-Turnip-v1.4.0",
+        "exportedAt": 1796817908081
+      }
+    ],
     "606370": [
       {
         "file": "Adreno_619_issue7.json",
