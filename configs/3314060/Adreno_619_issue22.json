@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "gameName": "The Sims™ Legacy Collection",
+  "scope": "3314060",
+  "exportedAt": 1796818171732,
+  "hardware": {
+    "device": "22111317PG",
+    "manufacturer": "Xiaomi",
+    "android": "13",
+    "gpu": "Adreno 619",
+    "soc": "Snapdragon 695 (SM6375)",
+    "driver": "DD-Turnip v1.4.0 DD-Turnip-v1.4.0"
+  },
+  "env": {
+    "DROIDDECK_NO_STEAM": "1",
+    "DROIDDECK_GAME_RESOLUTION": "800x600"
+  },
+  "winComponents": [
+    "vcredist2022_dll"
+  ]
+}

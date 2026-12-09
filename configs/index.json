@@ -1,6 +1,17 @@
 {
   "version": 1,
   "games": {
+    "3314060": [
+      {
+        "file": "Adreno_619_issue22.json",
+        "path": "configs/3314060/Adreno_619_issue22.json",
+        "gameName": "The Sims™ Legacy Collection",
+        "device": "22111317PG",
+        "gpu": "Adreno 619",
+        "driver": "DD-Turnip v1.4.0 DD-Turnip-v1.4.0",
+        "exportedAt": 1796818171732
+      }
+    ],
     "4285271188": [
       {
         "file": "Adreno_619_issue21.json",
