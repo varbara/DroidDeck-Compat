@@ -1,6 +1,17 @@
 {
   "version": 1,
   "games": {
+    "1658280": [
+      {
+        "file": "Adreno_642_issue23.json",
+        "path": "configs/1658280/Adreno_642_issue23.json",
+        "gameName": "Eiyuden Chronicle: Hundred Heroes",
+        "device": "2109119DG",
+        "gpu": "Adreno 642",
+        "driver": "DD-Turnip v1.4.2 DD-Turnip-v1.4.2",
+        "exportedAt": 1797088431338
+      }
+    ],
     "3314060": [
       {
         "file": "Adreno_619_issue22.json",

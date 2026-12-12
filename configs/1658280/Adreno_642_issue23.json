@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "gameName": "Eiyuden Chronicle: Hundred Heroes",
+  "scope": "1658280",
+  "exportedAt": 1797088431338,
+  "hardware": {
+    "device": "2109119DG",
+    "manufacturer": "Xiaomi",
+    "android": "12",
+    "gpu": "Adreno 642",
+    "soc": "Snapdragon 778G (SM7325)",
+    "driver": "DD-Turnip v1.4.2 DD-Turnip-v1.4.2"
+  },
+  "env": {
+    "DROIDDECK_NO_STEAM": "1",
+    "DROIDDECK_GAME_RESOLUTION": "960x540",
+    "DROIDDECK_GAME_SPEED": "2",
+    "DROIDDECK_UPSCALE_MODE": "off"
+  }
+}
