@@ -1,6 +1,17 @@
 {
   "version": 1,
   "games": {
+    "1034860": [
+      {
+        "file": "Adreno_619_issue24.json",
+        "path": "configs/1034860/Adreno_619_issue24.json",
+        "gameName": "GRANDIA HD Remaster",
+        "device": "22111317PG",
+        "gpu": "Adreno 619",
+        "driver": "DD-Turnip v1.8.0 DD-Turnip-v1.8.0",
+        "exportedAt": 1797751988199
+      }
+    ],
     "1658280": [
       {
         "file": "Adreno_642_issue23.json",

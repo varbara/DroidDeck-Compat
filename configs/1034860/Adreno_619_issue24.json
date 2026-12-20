@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "gameName": "GRANDIA HD Remaster",
+  "scope": "1034860",
+  "exportedAt": 1797751988199,
+  "hardware": {
+    "device": "22111317PG",
+    "manufacturer": "Xiaomi",
+    "android": "13",
+    "gpu": "Adreno 619",
+    "soc": "Snapdragon 695 (SM6375)",
+    "driver": "DD-Turnip v1.8.0 DD-Turnip-v1.8.0"
+  },
+  "env": {
+    "DROIDDECK_NO_STEAM": "0"
+  },
+  "winComponents": [
+    "vcredist2019_dll",
+    "d3dx9",
+    "d3dcompiler_42",
+    "d3dcompiler_43"
+  ]
+}
