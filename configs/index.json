@@ -23,6 +23,17 @@
         "exportedAt": 1797088431338
       }
     ],
+    "2865440": [
+      {
+        "file": "Adreno_619_issue29.json",
+        "path": "configs/2865440/Adreno_619_issue29.json",
+        "gameName": "FRONT MISSION 2: Remake",
+        "device": "22111317PG",
+        "gpu": "Adreno 619",
+        "driver": "DD-Turnip v1.8.0 DD-Turnip-v1.8.0",
+        "exportedAt": 1797989152389
+      }
+    ],
     "3314060": [
       {
         "file": "Adreno_619_issue22.json",
