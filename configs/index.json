@@ -23,6 +23,17 @@
         "exportedAt": 1797088431338
       }
     ],
+    "2482770766": [
+      {
+        "file": "Adreno_619_issue39.json",
+        "path": "configs/2482770766/Adreno_619_issue39.json",
+        "gameName": "Sea of Stars: Sunset Edition",
+        "device": "22111317PG",
+        "gpu": "Adreno 619",
+        "driver": "DD-Turnip v1.9.0 DD-Turnip-v1.9.0",
+        "exportedAt": 1798164517803
+      }
+    ],
     "2865440": [
       {
         "file": "Adreno_619_issue29.json",
